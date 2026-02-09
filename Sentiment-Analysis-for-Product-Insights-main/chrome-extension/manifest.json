@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Customer Sentiment Intelligence System",
+  "version": "1.0",
+  "description": "Analyze customer feedback for business insights",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "http://localhost:3001/*",
+    "https://*.flipkart.com/*",
+    "https://*.myntra.com/*",
+    "https://*.flipkart.net/*",
+    "https://*.myntra.net/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.amazon.com/*", 
+        "*://*.amazon.in/*", 
+        "*://*.flipkart.com/*",
+        "*://*.myntra.com/*",
+        "*://*.snapdeal.com/*"
+      ],
+      "js": ["content.js"]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
